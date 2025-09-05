@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thrive Nutrition – Practical 6–8 Week Course</title>
+  <meta name="description" content="A clean, modern landing page for a hands-on, science-backed nutrition course with culinary labs, behavior coaching, and a playful lead magnet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f8fafc; /* slate-50 */
+      --bg-soft: #eef2f7;
+      --card: #ffffff;
+      --text: #0f172a; /* slate-900 */
+      --muted: #64748b; /* slate-500 */
+      --border: #e2e8f0; /* slate-200 */
+      --primary: #16a34a; /* green-600 */
+      --primary-700:#15803d;
+      --primary-soft: #dcfce7; /* green-100 */
+      --shadow: 0 10px 20px rgba(2,6,23,.06), 0 6px 6px rgba(2,6,23,.04);
+      --radius: 16px;
+      --radius-lg: 20px;
+    }
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--text); background:linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);} 
+    .container{max-width:1120px; margin:0 auto; padding:0 20px}
+    .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.85rem 1rem; border-radius:999px; border:1px solid transparent; font-weight:600; text-decoration:none; cursor:pointer;}
+    .btn.primary{background:var(--primary); color:#fff}
+    .btn.primary:hover{background:var(--primary-700)}
+    .btn.outline{background:#fff; color:var(--text); border-color:var(--border)}
+    .btn.ghost{background:transparent; color:var(--text)}
+
+    /* NAV */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(8px); background:rgba(255,255,255,.85); border-bottom:1px solid var(--border)}
+    .nav-inner{height:64px; display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:.5rem; font-weight:800}
+    .brand .logo{width:22px; height:22px; display:inline-grid; place-items:center; border-radius:6px; background:var(--primary); color:#fff; font-size:14px}
+    .links{display:flex; gap:1.25rem; align-items:center}
+    .links a{font-size:.95rem; color:var(--text); text-decoration:none}
+    .links a:hover{opacity:.7}
+
+    /* Mobile nav (checkbox hack) */
+    #nav-toggle{display:none}
+    .burger{display:none; width:40px; height:40px; border-radius:10px; border:1px solid var(--border); align-items:center; justify-content:center}
+    .burger span{width:20px; height:2px; background:var(--text); position:relative; display:block}
+    .burger span::before,.burger span::after{content:""; position:absolute; left:0; width:20px; height:2px; background:var(--text)}
+    .burger span::before{top:-6px}
+    .burger span::after{top:6px}
+
+    .links-mobile{display:none; border-top:1px solid var(--border); padding:10px 0}
+    #nav-toggle:checked ~ .links-mobile{display:block}
+
+    @media (max-width: 860px){
+      .links{display:none}
+      .burger{display:inline-flex}
+    }
+
+    /* UTIL */
+    .badge{display:inline-block; padding:.35rem .6rem; background:var(--bg-soft); color:#334155; border:1px solid var(--border); border-radius:999px; font-size:.8rem; font-weight:600}
+    .muted{color:var(--muted)}
+    .grid{display:grid; gap:1.25rem}
+    .grid-2{grid-template-columns:1fr 1fr}
+    .grid-3{grid-template-columns:repeat(3, 1fr)}
+    @media (max-width: 900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+    .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .card .pad{padding:1.1rem}
+
+    .section{padding:80px 0}
+    .section h2{font-size:clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); margin:0}
+    .section p.lead{margin-top:.65rem; color:var(--muted)}
+
+    /* HERO */
+    .hero{padding:60px 0 40px}
+    .hero-title{font-size:clamp(2rem, 1.2rem + 2.8vw, 3.25rem); line-height:1.1; font-weight:900}
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1rem}
+    .stat{background:var(--card); border:1px solid var(--border); border-radius:12px; text-align:center; padding:16px}
+    .stat .value{font-size:1.75rem; font-weight:800}
+    .stat .label{font-size:.85rem; color:var(--muted)}
+
+    /* ACCORDION (native details) */
+    details{border:1px solid var(--border); border-radius:12px; background:#fff}
+    details + details{margin-top:.75rem}
+    summary{list-style:none; cursor:pointer; padding:1rem 1rem; font-weight:600}
+    summary::-webkit-details-marker{display:none}
+    details[open]{box-shadow:var(--shadow)}
+    details .content{padding:0 1rem 1rem 1.2rem; color:var(--muted)}
+    .chip{display:inline-flex; align-items:center; gap:.4rem; border:1px solid var(--border); padding:.25rem .55rem; border-radius:999px; font-size:.8rem; background:#fff}
+
+    /* PRICING */
+    .price-card{position:relative}
+    .ribbon{position:absolute; left:16px; top:-12px; background:var(--primary); color:#fff; padding:.25rem .5rem; border-radius:999px; font-size:.75rem; font-weight:700}
+    .price{font-size:1.85rem; font-weight:900}
+    .feature{display:flex; align-items:flex-start; gap:.5rem}
+    .feature .dot{width:16px; height:16px; border-radius:50%; background:var(--primary-soft); display:inline-grid; place-items:center; font-size:.9rem}
+
+    /* FORMS */
+    form{display:grid; gap:.75rem}
+    label{font-size:.9rem; font-weight:600}
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select{
+      width:100%; padding:.8rem .9rem; border:1px solid var(--border); border-radius:12px; background:#fff; font:inherit;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .small{font-size:.8rem}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border); padding:28px 0; color:var(--muted)}
+
+    /* Anchors spacing under sticky nav */
+    section{scroll-margin-top:90px}
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Thrive Nutrition home">
+        <span class="logo">TN</span><span>Thrive Nutrition</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#outcomes">Outcomes</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#labs">Labs</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a class="btn primary" href="#apply">Apply Now</a>
+      </nav>
+      <label for="nav-toggle" class="burger" aria-label="Open menu"><span></span></label>
+    </div>
+    <input id="nav-toggle" type="checkbox" aria-hidden="true" />
+    <div class="container links-mobile" aria-label="Mobile">
+      <div class="grid" style="padding:.4rem 0">
+        <a href="#outcomes" onclick="document.getElementById('nav-toggle').checked=false">Outcomes</a>
+        <a href="#curriculum" onclick="document.getElementById('nav-toggle').checked=false">Curriculum</a>
+        <a href="#labs" onclick="document.getElementById('nav-toggle').checked=false">Labs</a>
+        <a href="#testimonials" onclick="document.getElementById('nav-toggle').checked=false">Testimonials</a>
+        <a href="#pricing" onclick="document.getElementById('nav-toggle').checked=false">Pricing</a>
+        <a href="#faq" onclick="document.getElementById('nav-toggle').checked=false">FAQ</a>
+        <a href="#contact" onclick="document.getElementById('nav-toggle').checked=false">Contact</a>
+        <a class="btn primary" href="#apply" onclick="document.getElementById('nav-toggle').checked=false">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- HERO -->
+    <section class="hero grid grid-2">
+      <div>
+        <span class="badge">6–8 Week Practical Course</span>
+        <h1 class="hero-title" style="margin:.6rem 0 0">Eat Smarter. Feel Better. <span style="color:var(--primary)">Thrive Daily.</span></h1>
+        <p class="muted" style="margin:1rem 0 0">
+          A hands-on, science-backed nutrition program with culinary labs, behavior coaching, and tools you can use for life.
+        </p>
+        <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.6rem">
+          <a class="btn primary" href="#apply">Apply Now</a>
+          <a class="btn outline" href="#curriculum">See Curriculum</a>
+          <a class="btn ghost" href="#leadmagnet">▶ Try the Calorie Game</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="value">95%</div><div class="label">report better energy</div></div>
+          <div class="stat"><div class="value">8 hrs</div><div class="label">chef-led kitchen labs</div></div>
+          <div class="stat"><div class="value">★ 4.8+</div><div class="label">average rating</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="overflow:hidden">
+          <div class="pad" style="padding:0">
+            <div style="aspect-ratio:16/9; background:linear-gradient(135deg,#e6f6ee,#f1f5f9); display:grid; place-items:center">
+              <a class="btn outline" href="#overview">▶ Watch 60s Overview</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTCOMES -->
+    <section id="outcomes" class="section">
+      <div class="container">
+        <div style="text-align:center; max-width:720px; margin:0 auto">
+          <h2>What You’ll Achieve</h2>
+          <p class="lead">Concrete, measurable wins that compound over a lifetime.</p>
+        </div>
+        <div class="grid grid-3" style="margin-top:24px">
+          <div class="card"><div class="pad">
+            <h3 style="margin:0 0 .5rem; font-size:1.05rem">Master the Essentials</h3>
+            <p class="muted">Decode macros, micros, fiber, and hydration. Learn label literacy and portioning without obsession.</p>
+          </div></div>
+          <div class="card"><div class="pad">
+            <h3 style="margin:0 0 .5rem; font-size:1.05rem">Cook With Confidence</h3>
+            <p class="muted">Knife skills, 15-minute meals, batch cooking, and budget-friendly shopping lists.
+            </p>
+          </div></div>
+          <div class="card"><div class="pad">
+            <h3 style="margin:0 0 .5rem; font-size:1.05rem">Sustain Healthy Habits</h3>
+            <p class="muted">Behavior design, meal timing, sleep–nutrition synergy, and practical social strategies.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section id="curriculum" class="section">
+      <div class="grid grid-2">
+        <div>
+          <h2>Curriculum Overview</h2>
+          <p class="lead">A progressive 8‑week journey blending science, cooking, and accountability. Each week includes a 90‑min lesson, a 60‑min culinary lab, and a micro‑challenge to build momentum.</p>
+          <div style="margin-top:.75rem; display:flex; flex-wrap:wrap; gap:.5rem">
+            <span class="chip">Evidence‑based</span>
+            <span class="chip">Kitchen Labs</span>
+            <span class="chip">Habit Coaching</span>
+          </div>
+        </div>
+        <div>
+          <!-- Details accordion, no JS needed -->
+          <details>
+            <summary><span class="chip">W1</span> Foundations: Fueling for Energy</summary>
+            <div class="content">
+              <ul>
+                <li>Macronutrients & satiety</li>
+                <li>Hydration, fiber, and blood sugar basics</li>
+                <li><strong>Lab:</strong> 15‑min balanced bowls</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip">W2</span> Label Literacy & Smart Shopping</summary>
+            <div class="content">
+              <ul>
+                <li>Reading ingredient lists</li>
+                <li>Decoding nutrition claims</li>
+                <li><strong>Lab:</strong> pantry makeover & budget shop</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip">W3</span> Protein, Plants & Performance</summary>
+            <div class="content">
+              <ul>
+                <li>Optimizing protein</li>
+                <li>Plant diversity challenge</li>
+                <li><strong>Lab:</strong> batch‑prep proteins three ways</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip">W4</span> Timing, Sleep & Stress</summary>
+            <div class="content">
+              <ul>
+                <li>Meal timing & circadian rhythm</li>
+                <li>Caffeine & sleep</li>
+                <li><strong>Lab:</strong> evening quick‑cook playbook</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip">W5</span> Micronutrients That Matter</summary>
+            <div class="content">
+              <ul>
+                <li>Iron, B12, omega‑3s</li>
+                <li>Supplements 101</li>
+                <li><strong>Lab:</strong> micronutrient‑rich smoothies & salads</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip">W6</span> Eating Out & Social Strategies</summary>
+            <div class="content">
+              <ul>
+                <li>Menus & smart swaps</li>
+                <li>Alcohol & appetite</li>
+                <li><strong>Lab:</strong> build‑a‑meal drills</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip">W7</span> Personalization & Tracking</summary>
+            <div class="content">
+              <ul>
+                <li>Plate method & portions</li>
+                <li>Simple tracking systems</li>
+                <li><strong>Lab:</strong> 10‑min meal templates</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip">W8</span> Capstone & Maintenance</summary>
+            <div class="content">
+              <ul>
+                <li>Goal review & next steps</li>
+                <li>Relapse planning</li>
+                <li><strong>Lab:</strong> meal prep sprint</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABS -->
+    <section id="labs" class="section">
+      <h2 style="text-align:center">Culinary Labs</h2>
+      <p class="lead" style="text-align:center">Chef‑led, skill‑focused sessions to make healthy eating effortless.</p>
+      <div class="grid grid-3" style="margin-top:24px">
+        <div class="card"><div class="pad"><strong>Knife Skills Sprint</strong><p class="muted">Chop, slice, dice like a pro in 45 minutes.</p></div></div>
+        <div class="card"><div class="pad"><strong>15‑Minute Meals</strong><p class="muted">Speed + nutrition: bowls, wraps, and stir‑fries.</p></div></div>
+        <div class="card"><div class="pad"><strong>Batch Prep Sunday</strong><p class="muted">3 proteins, 2 grains, 2 sauces for the week.</p></div></div>
+        <div class="card"><div class="pad"><strong>Flavor Fundamentals</strong><p class="muted">Acid, heat, salt — the healthy way.</p></div></div>
+        <div class="card"><div class="pad"><strong>Breakfast Power‑Ups</strong><p class="muted">Protein‑first starts for stable energy.</p></div></div>
+        <div class="card"><div class="pad"><strong>Smart Snacking</strong><p class="muted">Fiber‑rich bites that beat cravings.</p></div></div>
+      </div>
+    </section>
+
+    <!-- LEAD MAGNET -->
+    <section id="leadmagnet" class="section">
+      <div class="card"><div class="pad">
+        <div class="grid grid-2">
+          <div>
+            <h3 style="margin:0; font-size:1.35rem">1‑Minute Calorie Guessing Game</h3>
+            <p class="muted">Test your intuition on subtle food swaps. Guess the calories, see instant feedback, and unlock our quick‑start guide.</p>
+            <ul class="muted">
+              <li>Fun, visual, and fast</li>
+              <li>Subtle choices (no obvious burgers vs salads)</li>
+              <li>Earn points and share your score</li>
+            </ul>
+            <a class="btn primary" href="#apply">Play the Demo</a>
+          </div>
+          <div>
+            <div class="card" style="background:var(--bg); border-style:dashed">
+              <div class="pad">
+                <h4 style="margin:0 0 .5rem">Get the Scorecard + Tips</h4>
+                <form action="#" method="post">
+                  <label for="lm-name">Name</label>
+                  <input id="lm-name" type="text" name="name" placeholder="Your name" required>
+                  <label for="lm-email">Email</label>
+                  <input id="lm-email" type="email" name="email" placeholder="you@example.com" required>
+                  <label for="lm-phone">Phone <span class="small muted">(optional)</span></label>
+                  <input id="lm-phone" type="tel" name="phone" placeholder="+351 ...">
+                  <label for="lm-goal">Top goal right now</label>
+                  <textarea id="lm-goal" name="goal" placeholder="e.g., more energy, better sleep, weight management"></textarea>
+                  <label class="small" style="display:flex; align-items:center; gap:.5rem"><input type="checkbox" required> I agree to be contacted with course details.</label>
+                  <button class="btn primary" type="submit">Get My Scorecard</button>
+                  <p class="small muted">We’ll never share your info. Unsubscribe anytime.</p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section">
+      <h2 style="text-align:center">Loved by Busy Adults</h2>
+      <p class="lead" style="text-align:center">Real results from learners just like you.</p>
+      <div class="grid grid-3" style="margin-top:24px">
+        <div class="card"><div class="pad">
+          <div aria-label="Rating: 5 out of 5" class="small" style="letter-spacing:2px">★★★★★</div>
+          <p style="margin:.5rem 0 0">“I finally have energy for my 6 AM workouts.”</p>
+          <p class="small muted" style="margin-top:.5rem">— Ana M.</p>
+        </div></div>
+        <div class="card"><div class="pad">
+          <div aria-label="Rating: 5 out of 5" class="small" style="letter-spacing:2px">★★★★★</div>
+          <p style="margin:.5rem 0 0">“The kitchen labs made healthy cooking click.”</p>
+          <p class="small muted" style="margin-top:.5rem">— Ricardo S.</p>
+        </div></div>
+        <div class="card"><div class="pad">
+          <div aria-label="Rating: 5 out of 5" class="small" style="letter-spacing:2px">★★★★★</div>
+          <p style="margin:.5rem 0 0">“Down 6 kg without feeling deprived.”</p>
+          <p class="small muted" style="margin-top:.5rem">— Miguel T.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section">
+      <h2 style="text-align:center">Choose Your Cohort</h2>
+      <p class="lead" style="text-align:center">Small groups, live support, and chef‑led labs.</p>
+      <div class="grid grid-3" style="margin-top:24px">
+        <div class="card price-card"><div class="pad">
+          <h3 style="margin:.25rem 0">Essential</h3>
+          <div class="price">€399</div>
+          <p class="muted">Core program & labs</p>
+          <div style="margin-top:.75rem; display:grid; gap:.5rem">
+            <div class="feature"><span class="dot">✓</span>8 live classes</div>
+            <div class="feature"><span class="dot">✓</span>4 kitchen labs</div>
+            <div class="feature"><span class="dot">✓</span>Templates & trackers</div>
+            <div class="feature"><span class="dot">✓</span>Community chat</div>
+          </div>
+          <div style="margin-top:1rem"><a class="btn primary" href="#apply">Apply for Essential</a></div>
+        </div></div>
+        <div class="card price-card" style="box-shadow:0 0 0 2px var(--primary) inset"><div class="pad">
+          <div class="ribbon">Most Popular</div>
+          <h3 style="margin:.25rem 0">Plus</h3>
+          <div class="price">€699</div>
+          <p class="muted">Coaching & personalization</p>
+          <div style="margin-top:.75rem; display:grid; gap:.5rem">
+            <div class="feature"><span class="dot">✓</span>Everything in Essential</div>
+            <div class="feature"><span class="dot">✓</span>+ 1:1 kickoff session</div>
+            <div class="feature"><span class="dot">✓</span>+ Personalized meal plan</div>
+            <div class="feature"><span class="dot">✓</span>+ Lab recordings</div>
+          </div>
+          <div style="margin-top:1rem"><a class="btn primary" href="#apply">Apply for Plus</a></div>
+        </div></div>
+        <div class="card price-card"><div class="pad">
+          <h3 style="margin:.25rem 0">Pro</h3>
+          <div class="price">€1,199</div>
+          <p class="muted">Premium accountability</p>
+          <div style="margin-top:.75rem; display:grid; gap:.5rem">
+            <div class="feature"><span class="dot">✓</span>Everything in Plus</div>
+            <div class="feature"><span class="dot">✓</span>+ Weekly 1:1 check‑ins</div>
+            <div class="feature"><span class="dot">✓</span>+ Advanced biofeedback toolkit</div>
+            <div class="feature"><span class="dot">✓</span>+ Priority support</div>
+          </div>
+          <div style="margin-top:1rem"><a class="btn primary" href="#apply">Apply for Pro</a></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <h2 style="text-align:center">FAQ</h2>
+      <div style="max-width:720px; margin:16px auto 0">
+        <details>
+          <summary>Who is this for?</summary>
+          <div class="content">Busy adults who want practical nutrition skills without extremes.</div>
+        </details>
+        <details>
+          <summary>What if I have dietary restrictions?</summary>
+          <div class="content">We offer swaps for vegetarian, vegan, and gluten‑free preferences.</div>
+        </details>
+        <details>
+          <summary>How are labs conducted?</summary>
+          <div class="content">Live, chef‑led sessions with recordings and step‑by‑step guides.</div>
+        </details>
+        <details>
+          <summary>Do I need special equipment?</summary>
+          <div class="content">No. A basic kitchen setup is plenty.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT / APPLY -->
+    <section id="contact" class="section">
+      <div class="grid grid-2">
+        <div>
+          <h2>Talk to Admissions</h2>
+          <p class="lead">We’ll help you pick the right cohort and answer any questions.</p>
+          <div class="card"><div class="pad">
+            <p>📞 +351 000 000 000</p>
+            <p>✉️ hello@thrivenutrition.co</p>
+            <p>🕘 Mon–Fri, 9:00–18:00</p>
+          </div></div>
+        </div>
+        <div id="apply" class="card"><div class="pad">
+          <h3 style="margin-top:0">Apply Now</h3>
+          <form action="#" method="post">
+            <label for="app-name">Full name</label>
+            <input id="app-name" type="text" name="name" placeholder="Your name" required>
+            <label for="app-email">Email</label>
+            <input id="app-email" type="email" name="email" placeholder="you@example.com" required>
+            <label for="app-phone">Phone</label>
+            <input id="app-phone" type="tel" name="phone" placeholder="+351 ...">
+            <label for="app-goal">What’s your health goal for the next 90 days?</label>
+            <textarea id="app-goal" name="goal" placeholder="Tell us briefly..."></textarea>
+            <label class="small" style="display:flex; align-items:center; gap:.5rem"><input type="checkbox" required> I agree to be contacted about this course.</label>
+            <button class="btn primary" type="submit">Submit Application</button>
+            <p class="small muted">By submitting, you agree to our Terms & Privacy.</p>
+          </form>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap">
+      <div class="small">© <span id="year"></span> Thrive Nutrition. All rights reserved.</div>
+      <div class="small" style="display:flex; gap:1rem">
+        <a class="muted" href="#">Privacy</a>
+        <a class="muted" href="#">Terms</a>
+        <a class="muted" href="#">Imprint</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Small enhancement: current year; keeps file drop‑in friendly (no external JS)
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
